@@ -46,6 +46,11 @@ Experiment data with frequency-dielectric permittivity (BDS).
 """
 const DielectricSpectroscopyTest = ExperimentData{DielectricMeasurement, FrequencySweepProtocol, StandardCondition, PlateGeometry}
 
+"""
+Experiment data with frequency-shear storage modulus (DMA) and standard conditions.
+"""
+const StorageModulusTest = ExperimentData{StorageMeasurement, FrequencySweepProtocol, StandardCondition, PlateGeometry}
+
 
 # --- Constructors ---
 
@@ -118,6 +123,15 @@ function DielectricSpectroscopyTest(id::Integer, f::AbstractArray, ε::AbstractA
 end
 DielectricSpectroscopyTest(f::AbstractArray, ε::AbstractArray, θ::Real, weight=1.0) = DielectricSpectroscopyTest(0, f, ε, θ, weight)
 
+function StorageModulusTest(id::Integer, f::AbstractArray, G::AbstractArray, weight=1.0)
+  measurement = StorageMeasurement(G)
+  protocol = FrequencySweepProtocol(f)
+  condition = StandardCondition()
+  geometry = PlateGeometry()
+  ExperimentData(id, measurement, protocol, condition, geometry, Float64(weight))
+end
+StorageModulusTest(f::AbstractArray, G::AbstractArray, weight=1.0) = StorageModulusTest(0, f, G, weight)
+
 
 # --- Print ---
 
@@ -174,6 +188,11 @@ function experiment_details(d::DielectricSpectroscopyTest)
   "$(θ), "
 end
 
+function experiment_details(d::StorageModulusTest)
+  f_min, f_max = extrema(frequencies(d))
+  "$(f_min)-$(f_max) Hz, "
+end
+
 
 experiment_type_name(::Type{T}) where {T<:ExperimentData} = string(T)
 
@@ -186,7 +205,8 @@ for test_type in (
   :UniaxialThermalRelaxationTest,
   :UniaxialThermoElectricCyclicLoadingTest,
   :DifferentialScanningCalorimetryTest,
-  :DielectricSpectroscopyTest
+  :DielectricSpectroscopyTest,
+  :StorageModulusTest
 )
   @eval experiment_type_name(::Type{$test_type}) = $(string(test_type))
 end

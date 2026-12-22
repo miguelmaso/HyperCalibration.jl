@@ -24,7 +24,8 @@ group. The expected columns depend on the target test type — e.g.
 variant such as `UniaxialThermalCyclicLoadingTest` additionally expects
 `rate` and `temp`. A `thickness` keyword can be passed for tests that need a
 specimen thickness (`UniaxialThermoElectricCyclicLoadingTest`); it defaults
-to `0.0` otherwise.
+to `0.0` otherwise. `StorageModulusTest` expects `id`, `freq` (in Hz) and
+`storage`.
 
 In the case the header in the CSV data does not coincide with the expected keywords,
 the `header` option can be passed to the reader, e.g.:
@@ -62,6 +63,9 @@ plot(model, experiments[1], xlabel="Stretch [-]", ylabel="Stress [KPa]", units_s
 - `plot(model::PhysicalModel, datasets::AbstractVector{<:ExperimentData})`
   overlays one series pair per experiment; pass `label` and/or `seriescolor`
   as vectors (one entry per experiment) to control each series individually.
+- A [`DynamicMechanicalTest`](@ref) (e.g. [`StorageModulusTest`](@ref)) is
+  drawn on logarithmic axes by default; pass `xscale` and `yscale` to change
+  them.
 - `units_scale` rescales both predicted and measured values before plotting
   (e.g. `1e-3` to display stress in kPa instead of Pa).
 - `marker_stride` thins the measured data markers only (not the prediction

@@ -2,6 +2,7 @@
 export TensileMeasurement
 export ThermalMeasurement
 export DielectricMeasurement
+export StorageMeasurement
 
 export Uniaxial
 export Biaxial
@@ -33,6 +34,7 @@ export ExperimentData
 export MechanicalTest
 export ThermalTest
 export ThermoDielectricTest
+export DynamicMechanicalTest
 export pretty_label
 export pretty_labels
 
@@ -45,13 +47,16 @@ export UniaxialThermalRelaxationTest
 export UniaxialThermoElectricCyclicLoadingTest
 export DifferentialScanningCalorimetryTest
 export DielectricSpectroscopyTest
+export StorageModulusTest
 
 export evaluate_stress
 export evaluate_cv
 export evaluate_epsilon
+export evaluate_storage_modulus
 
 export experiment_prediction
 export normalized_mse
+export normalized_residuals
 
 export CalibrationResult
 export ParameterStats

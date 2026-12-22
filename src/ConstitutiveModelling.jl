@@ -151,3 +151,14 @@ function evaluate_epsilon(model::ThermoElectro, protocol::TemperatureSweepProtoc
   E0 = 0.0
   map(θi -> -1/ϵ0*∂∂Ψ∂EE(F1, E0, θi)[1], temperatures(protocol))
 end
+
+# --- Dynamic mechanical tests ---
+
+"""
+Evaluate the shear storage modulus predicted by a constitutive model at small strains
+under the given frequency protocol, conditions and geometry of an experimental test.
+The frequencies of the protocol are in Hz, while `HyperFEM.storage_modulus` takes the angular frequency.
+"""
+function evaluate_storage_modulus(model::Mechano, protocol::FrequencySweepProtocol, ::AbstractCondition, ::AbstractGeometry)
+  map(f -> storage_modulus(model, 2π*f), frequencies(protocol))
+end
