@@ -31,7 +31,7 @@ end
 function evaluate_stress(model::ViscoElastic, protocol::MechanicalProtocol{K}, cond::AbstractCondition, ::AbstractGeometry) where {K<:Kinematics}
   update_time_step!(model, time_step(protocol))
   P_func = model()[2]
-  A = initialize_state(model)
+  A = initial_state(model)
   Fn = calculate_F(model, K, 1.0, cond)
   map(stretches(protocol)) do λ
     F = calculate_F(model, K, λ, cond)
@@ -47,7 +47,7 @@ function evaluate_stress(model::ThermoMechano{<:Any,<:ViscoElastic}, protocol::M
   update_time_step!(model, time_step(protocol))
   θ = temperature(cond)
   P_func = model()[2]
-  A = initialize_state(model)
+  A = initial_state(model)
   Fn = calculate_F(model, K, 1.0, cond)
   map(stretches(protocol)) do λ
     F = calculate_F(model, K, λ, cond)
@@ -66,7 +66,7 @@ function evaluate_stress(model::ThermoElectroMechano{<:Any,<:Electro,<:ViscoElas
   θ = temperature(cond)
   E0 = electric_field(cond, geom)
   P_func, ∂P_func = model()[[2,5]]
-  A = initialize_state(model)
+  A = initial_state(model)
   λ2 = 1.0
   Fn = calculate_F(model, 1.0, λ2, cond)
   
@@ -134,7 +134,7 @@ function evaluate_cv(model::ThermoMechano, protocol::TemperatureSweepProtocol, :
   else
     update_time_step!(model, 1.0)
     n = length(model.mechano.branches)
-    A = ntuple(_ -> VectorValue(I3..., 0.0), Val(n))
+    A = ntuple(_ -> VectorValue(I3D..., 0.0), Val(n))
     return map(θ -> -θ*∂∂Ψ(calculate_F(model, θ), θ, calculate_F(model, θ), A...), temperatures(protocol))
   end
 end

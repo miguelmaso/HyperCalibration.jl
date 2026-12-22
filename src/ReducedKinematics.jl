@@ -27,7 +27,7 @@ end
 function J_thermal(m::ThermalVolumetric, θ::Float64)
   _, ∂Ψ∂F, _, ∂∂Ψ∂FF, _, _ = m()
   pressure(J) = 1/3 * tr(∂Ψ∂F(F_volumetric(J), θ)) * J^(-2/3)
-  ∂pressure∂J(J) = 1/9 * tr(∂∂Ψ∂FF(F_volumetric(J), θ) ⊙ I3) * J^(-4/3) - 2/9 * tr(∂Ψ∂F(F_volumetric(J), θ)) * J^(-5/3)
+  ∂pressure∂J(J) = 1/9 * tr(∂∂Ψ∂FF(F_volumetric(J), θ) ⊙ I3D) * J^(-4/3) - 2/9 * tr(∂Ψ∂F(F_volumetric(J), θ)) * J^(-5/3)
 
   J0 = 1.0
   p0 = pressure(J0)
