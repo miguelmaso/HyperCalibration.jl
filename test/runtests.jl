@@ -13,5 +13,6 @@ using HyperFEM
   include("test_constitutive_modelling.jl")
   include("test_objective_functions.jl")
   include("test_diagnostics.jl")
+  include("test_csv_extension.jl")
 
 end

@@ -35,6 +35,14 @@
   @test frequencies(dielectric) == [1.0, 10.0]
   @test temperature(dielectric) == 293.0
 
+  storage = StorageModulusTest(12, [1, 10], view([2, 3], :), 0.5)
+  @test storage isa StorageModulusTest
+  @test storage isa DynamicMechanicalTest
+  @test independent_variable(storage) == [1.0, 10.0]
+  @test storage.measurement.G == [2.0, 3.0]
+  @test storage.weight == 0.5
+  @test occursin("StorageModulusTest", sprint(summary, [storage]))
+
   coupled = UniaxialThermoElectricCyclicLoadingTest(11, [1, 1.1, 1.2, 1.1, 1], 0.2, zeros(5), 300, 50, 0.5)
   @test HyperCalibration.electric_field(coupled.condition, coupled.geometry) == 100.0
   @test_throws ArgumentError temperature(StandardCondition())

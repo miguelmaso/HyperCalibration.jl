@@ -44,6 +44,11 @@ end
   user_label = get(plotattributes, :label, nothing)
   user_color = get(plotattributes, :seriescolor, nothing)
 
+  if data isa DynamicMechanicalTest  # Default axes, the user can override them
+    xscale --> :log10
+    yscale --> :log10
+  end
+
   split_series = (user_label isa AbstractArray && length(user_label) > 1) ||
                  (user_color isa AbstractArray && length(user_color) > 1)
 
@@ -67,6 +72,11 @@ end
   scale = pop!(plotattributes, :units_scale, 1.0)
 
   x_data = independent_variable(data)
+
+  if data isa DynamicMechanicalTest  # Default axes, the user can override them
+    xscale --> :log10
+    yscale --> :log10
+  end
 
   for model in models
     _, y_pred = experiment_prediction(model, data) .* scale

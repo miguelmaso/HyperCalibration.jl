@@ -72,4 +72,10 @@ function build_experiment(::Type{DielectricSpectroscopyTest}, data, id, indices,
   DielectricSpectroscopyTest(id, f, ε, θ)
 end
 
+function build_experiment(::Type{StorageModulusTest}, data, id, indices, thickness)
+  f = @view data.freq[indices]
+  G = @view data.storage[indices]
+  StorageModulusTest(id, f, G)
+end
+
 end

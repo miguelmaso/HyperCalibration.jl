@@ -72,6 +72,12 @@ Order = [:type, :function]
 Statistical measures of the goodness of fit and the uncertainty of the
 fitted parameters.
 
+The covariance is clustered by experimental curve, so it measures the scatter
+between curves, with the residuals in the units of each measurement. The error
+of a parameter that is identified by a single curve (e.g. a fast viscous branch
+by one [`StorageModulusTest`](@ref)) is therefore not meaningful: use a
+bootstrap in that case.
+
 ```@autodocs
 Modules = [HyperCalibration]
 Pages = ["Diagnostics.jl"]

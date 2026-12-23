@@ -77,6 +77,16 @@ struct DielectricMeasurement <: AbstractMeasurement
   DielectricMeasurement(ε::AbstractVector) = new(collect(Float64, ε))
 end
 
+"""
+    StorageMeasurement <: AbstractMeasurement
+
+The shear storage modulus recorded during a dynamic mechanical test.
+"""
+struct StorageMeasurement <: AbstractMeasurement
+  G::Vector{Float64}
+  StorageMeasurement(G::AbstractVector) = new(collect(Float64, G))
+end
+
 
 # --- Protocols ---
 
@@ -146,7 +156,7 @@ end
 """
     FrequencySweepProtocol <: AbstractProtocol
 
-A sequence of frequencies.
+A sequence of frequencies [Hz].
 """
 struct FrequencySweepProtocol <: AbstractProtocol
   f::Vector{Float64}
@@ -339,6 +349,11 @@ ThermalTest{C<:AbstractCondition, G<:AbstractGeometry} = ExperimentData{ThermalM
 Super type for ExperimentData with dielectric measurement (permittivity) and thermal protocol (temperature).
 """
 ThermoDielectricTest{C<:AbstractCondition, G<:AbstractGeometry} = ExperimentData{DielectricMeasurement, TemperatureSweepProtocol, C, G}
+
+"""
+Super type for ExperimentData with dynamic mechanical measurement (storage modulus) and frequency protocol.
+"""
+DynamicMechanicalTest{C<:AbstractCondition, G<:AbstractGeometry} = ExperimentData{StorageMeasurement, FrequencySweepProtocol, C, G}
 
 
 # --- Experiment getters ---
